@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Danchys Global - Medical & Pharmaceutical Supply
 
-## Getting Started
+Danchys Global is a premium, modern medical sourcing and supply company committed to providing hospitals, clinics, pharmacies, and healthcare institutions with reliable access to high-quality pharmaceutical products and medical consumables.
 
-First, run the development server:
+![Danchys Global Hero](/public/medical_supply_hero_1776813833638.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Features
+
+- **Modern & Responsive UI**: Built with Next.js 16 and Tailwind CSS 4 for a fast, sleek user experience.
+- **Global Sourcing**: Highlighting supply chains from India, Turkey, China, and local Nigerian distributors.
+- **WhatsApp Integration**: Contact form that redirects inquiries directly to the company's WhatsApp (+2347030291664).
+- **SEO Optimized**: Advanced meta tags, JSON-LD structured data, sitemap, and robots.txt for maximum Google ranking.
+- **Service Categories**: Dedicated sections for Pharmaceutical Supply, Medical Consumables, and Institutional Services.
+- **Premium Aesthetics**: Glass-morphism, smooth gradients, and interactive components.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Typography**: [Inter Font](https://fonts.google.com/specimen/Inter)
+- **Deployment**: Optimized for Vercel
+
+## 📂 Project Structure
+
+```text
+danchys/
+├── app/                  # Next.js App Router (Layouts & Pages)
+├── components/           # Reusable UI Components
+│   ├── Navbar.tsx
+│   ├── Hero.tsx
+│   ├── Services.tsx
+│   ├── About.tsx
+│   ├── Process.tsx
+│   ├── Contact.tsx
+│   └── Footer.tsx
+├── public/               # Static assets (Images, Robots.txt, Sitemap)
+├── globals.css           # Global styles and Tailwind 4 theme
+└── package.json          # Dependencies and scripts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🏁 Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js (Latest LTS recommended)
+- npm or yarn
 
-## Learn More
+### Installation
 
-To learn more about Next.js, take a look at the following resources:
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd danchys
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📈 SEO & Performance
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project includes:
+- **JSON-LD**: Structured data for `MedicalBusiness` type.
+- **Meta Tags**: Optimized titles, descriptions, and Open Graph cards.
+- **Sitemap & Robots**: Automatically generated for better indexing.
+
+## 📞 Contact
+
+- **Phone**: 07030291664 / 08059964600
+- **Email**: danchysglobal@gmail.com
+- **Location**: Lagos, Nigeria
+
+---
+*Danchys Global – Delivering Health, Connecting Supply Chains.*
