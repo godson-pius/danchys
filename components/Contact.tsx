@@ -41,7 +41,7 @@ export default function Contact() {
       <div className="container mx-auto">
         <div className="bg-white rounded-4xl shadow-2xl overflow-hidden border border-slate-100">
           <div className="flex flex-col lg:flex-row">
-            <div className="lg:w-1/2 bg-primary p-12 lg:p-20 text-white relative overflow-hidden">
+            <div className="lg:w-1/2 bg-primary p-8 md:p-12 lg:p-20 text-white relative overflow-hidden">
               {/* Decorative background element */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl" />
 
@@ -91,7 +91,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="lg:w-1/2 p-12 lg:p-20 bg-white">
+            <div className="lg:w-1/2 p-8 md:p-12 lg:p-20 bg-white">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
