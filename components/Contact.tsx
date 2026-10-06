@@ -2,168 +2,511 @@
 
 import { useState } from "react";
 
+interface FormState {
+  fullName: string;
+  company: string;
+  email: string;
+  phone: string;
+  country: string;
+  interest: string;
+  message: string;
+  deliveryMethod: "whatsapp" | "email";
+}
+
+interface FormErrors {
+  fullName?: string;
+  company?: string;
+  email?: string;
+  phone?: string;
+  country?: string;
+  message?: string;
+}
+
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
+  const [formData, setFormData] = useState<FormState>({
+    fullName: "",
+    company: "",
     email: "",
-    facility: "",
-    service: "Pharmaceutical Supply",
-    message: ""
+    phone: "",
+    country: "",
+    interest: "Market Entry",
+    message: "",
+    deliveryMethod: "whatsapp"
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [lastSubmissionChannel, setLastSubmissionChannel] = useState<string>("");
+
+  const interestOptions = [
+    "Market Entry",
+    "Distribution",
+    "Regulatory Support",
+    "Healthcare Partnerships",
+    "Business Development",
+    "Market Intelligence",
+    "Other"
+  ];
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+
+    if (errors[name as keyof FormErrors]) {
+      setErrors((prev) => ({
+        ...prev,
+        [name]: undefined
+      }));
+    }
+  };
+
+  const validate = (): boolean => {
+    const newErrors: FormErrors = {};
+
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = "Please enter your full name.";
+    }
+
+    if (!formData.company.trim()) {
+      newErrors.company = "Please enter your company or healthcare facility name.";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+
+    if (!formData.country.trim()) {
+      newErrors.country = "Please enter your country.";
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = "Please enter details about your enquiry.";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Format message for WhatsApp
-    const whatsappMessage = `*New Inquiry from Danchys Global Website*%0A%0A` +
-      `*Name:* ${formData.name}%0A` +
-      `*Email:* ${formData.email}%0A` +
-      `*Facility:* ${formData.facility}%0A` +
-      `*Service Interested:* ${formData.service}%0A` +
-      `*Message:* ${formData.message}`;
+    if (!validate()) {
+      return;
+    }
 
-    const whatsappNumber = "2347030291664"; // Nigerian format
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+    const recipientEmail = "danchysglobal@gmail.com";
+    const whatsappNumber = "2347030291664";
 
-    // Redirect to WhatsApp
-    window.open(whatsappUrl, "_blank");
+    const inquirySummary =
+      `*New Healthcare Business Enquiry - Danchys Global*\n\n` +
+      `*Full Name:* ${formData.fullName}\n` +
+      `*Company:* ${formData.company}\n` +
+      `*Email:* ${formData.email}\n` +
+      `*Phone Number:* ${formData.phone || "Not provided"}\n` +
+      `*Country:* ${formData.country}\n` +
+      `*Interest:* ${formData.interest}\n\n` +
+      `*Message:*\n${formData.message}`;
+
+    if (formData.deliveryMethod === "whatsapp") {
+      const encodedMsg = encodeURIComponent(inquirySummary);
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMsg}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      setLastSubmissionChannel("WhatsApp");
+    } else {
+      const subject = encodeURIComponent(`Enquiry: ${formData.interest} - ${formData.company}`);
+      const body = encodeURIComponent(
+        `Full Name: ${formData.fullName}\n` +
+        `Company: ${formData.company}\n` +
+        `Email: ${formData.email}\n` +
+        `Phone Number: ${formData.phone || "N/A"}\n` +
+        `Country: ${formData.country}\n` +
+        `Interested in: ${formData.interest}\n\n` +
+        `Message:\n${formData.message}`
+      );
+      const mailtoUrl = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoUrl;
+      setLastSubmissionChannel("Email");
+    }
+
+    setSubmitted(true);
+  };
+
+  const handleReset = () => {
+    setFormData({
+      fullName: "",
+      company: "",
+      email: "",
+      phone: "",
+      country: "",
+      interest: "Market Entry",
+      message: "",
+      deliveryMethod: "whatsapp"
+    });
+    setErrors({});
+    setSubmitted(false);
   };
 
   return (
-    <section id="contact" className="section-padding">
+    <section id="contact" className="section-padding bg-white">
       <div className="container mx-auto">
-        <div className="bg-white rounded-4xl shadow-2xl overflow-hidden border border-slate-100">
-          <div className="flex flex-col lg:flex-row">
-            <div className="lg:w-1/2 bg-primary p-8 md:p-12 lg:p-20 text-white relative overflow-hidden">
-              {/* Decorative background element */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl" />
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <p className="text-primary font-bold tracking-widest text-xs uppercase mb-3">
+            Contact & Enquiries
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
+            Start a Confidential Conversation
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Whether you are evaluating entry into the Nigerian market, seeking dependable local distribution, or sourcing essential medications, our Lagos team is ready to assist.
+          </p>
+        </div>
 
-              <h2 className="text-white/60 font-bold tracking-widest text-sm uppercase mb-4 relative z-10">Get In Touch</h2>
-              <h3 className="text-4xl md:text-5xl font-bold mb-8 relative z-10">Ready to Start Your Supply Partnership?</h3>
-              <p className="text-white/80 text-lg mb-12 relative z-10">
-                Whether you need a one-time order for hard-to-find medications or a long-term institutional supply contract, we're here to help.
-              </p>
+        <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Contact Information Sidebar */}
+            <div className="lg:col-span-5 bg-slate-900 text-white p-8 sm:p-12 flex flex-col justify-between">
+              <div>
+                <span className="text-xs uppercase font-bold tracking-widest text-blue-300 mb-3 block">
+                  Direct Channel
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold mb-4 tracking-tight">
+                  Danchys Global Link
+                </h3>
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-10">
+                  We review incoming enquiries daily and connect you directly with our market entry and pharmaceutical distribution coordinators.
+                </p>
 
-              <div className="space-y-8 relative z-10">
-                <div className="flex items-start gap-6 group cursor-pointer">
-                  <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-accent transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1.01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
+                <div className="space-y-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-primary">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span className="block text-xs uppercase tracking-wider text-slate-400 font-semibold">Email</span>
+                      <a
+                        href="mailto:danchysglobal@gmail.com"
+                        className="text-white hover:text-blue-300 text-sm font-medium transition-colors"
+                      >
+                        danchysglobal@gmail.com
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-lg">Call Us</h4>
-                    <p className="text-white/70">07030291664 / 08059964600</p>
-                  </div>
-                </div>
 
-                <div className="flex items-start gap-6 group cursor-pointer">
-                  <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-accent transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-primary">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1.01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span className="block text-xs uppercase tracking-wider text-slate-400 font-semibold">Phone & WhatsApp</span>
+                      <a
+                        href="tel:+2347030291664"
+                        className="text-white hover:text-blue-300 text-sm font-medium block transition-colors"
+                      >
+                        +234 703 029 1664
+                      </a>
+                      <a
+                        href="tel:+2348059964600"
+                        className="text-slate-300 hover:text-blue-300 text-sm font-medium block transition-colors"
+                      >
+                        +234 805 996 4600
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-lg">Email Us</h4>
-                    <p className="text-white/70">danchysglobal@gmail.com</p>
-                  </div>
-                </div>
 
-                <div className="flex items-start gap-6 group cursor-pointer">
-                  <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-accent transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg">Location</h4>
-                    <p className="text-white/70">Lagos, Nigeria</p>
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-primary">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span className="block text-xs uppercase tracking-wider text-slate-400 font-semibold">Headquarters</span>
+                      <p className="text-white text-sm font-medium">
+                        Lagos, Nigeria
+                      </p>
+                      <p className="text-xs text-slate-400 mt-0.5">
+                        Close proximity to Idumota pharmaceutical commercial hub
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
+
+              <div className="mt-12 pt-6 border-t border-white/10 text-xs text-slate-400">
+                Operating Hours: Mon – Fri, 08:00 – 18:00 (WAT)
+              </div>
             </div>
 
-            <div className="lg:w-1/2 p-8 md:p-12 lg:p-20 bg-white">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Full Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="John Doe"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                    />
+            {/* Form Area */}
+            <div className="lg:col-span-7 p-8 sm:p-12">
+              {submitted ? (
+                <div className="h-full flex flex-col justify-center items-center text-center py-10">
+                  <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Email Address</label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="john@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-slate-700">Facility / Company Name</label>
-                  <input
-                    type="text"
-                    name="facility"
-                    required
-                    value={formData.facility}
-                    onChange={handleChange}
-                    placeholder="Your Hospital or Clinic"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-slate-700">How can we help?</label>
-                  <select
-                    name="service"
-                    value={formData.service}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                  <h3 className="text-2xl font-bold text-slate-900 mb-3 tracking-tight">
+                    Enquiry Form Completed
+                  </h3>
+                  <p className="text-slate-600 text-sm sm:text-base max-w-md mb-6 leading-relaxed">
+                    Your enquiry has been prepared and routed to our team via <strong>{lastSubmissionChannel}</strong>. If your messaging or mail app didn&apos;t open automatically, you can email us directly at{" "}
+                    <a href="mailto:danchysglobal@gmail.com" className="text-primary font-semibold underline">
+                      danchysglobal@gmail.com
+                    </a>.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="btn-secondary py-2.5 px-6 text-sm"
                   >
-                    <option>Pharmaceutical Supply</option>
-                    <option>Medical Consumables</option>
-                    <option>Global Sourcing</option>
-                    <option>Institutional Supply</option>
-                  </select>
+                    Send Another Enquiry
+                  </button>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-slate-700">Message</label>
-                  <textarea
-                    name="message"
-                    required
-                    rows={4}
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Describe your request or list the medications you need..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                  ></textarea>
-                </div>
-                <button type="submit" className="w-full btn-primary py-4 text-lg flex items-center justify-center gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.888 11.888-11.888 3.176 0 6.161 1.237 8.404 3.484 2.247 2.247 3.484 5.232 3.484 8.404 0 6.556-5.332 11.888-11.888 11.888-2.003 0-3.963-.505-5.698-1.464l-6.305 1.687zm6.305-4.103c1.611.956 3.204 1.439 4.792 1.439 5.433 0 9.851-4.418 9.851-9.851 0-2.632-1.024-5.106-2.883-6.965-1.86-1.86-4.333-2.883-6.967-2.883-5.432 0-9.851 4.418-9.851 9.851 0 1.761.469 3.473 1.358 4.954l-1.02 3.722 3.75-1.002zm11.758-6.195c-.097-.162-.357-.259-.745-.454-.388-.194-2.296-1.133-2.651-1.263-.356-.129-.615-.194-.874.194-.259.388-.996 1.254-1.222 1.513-.226.259-.453.291-.841.097-.388-.194-1.64-.604-3.122-1.926-1.153-1.028-1.931-2.298-2.158-2.686-.226-.388-.024-.598.17-.792.175-.175.388-.454.582-.68.194-.227.259-.388.388-.647.129-.259.065-.485-.032-.68-.097-.194-.874-2.105-1.201-2.883-.318-.758-.642-.656-.874-.668-.226-.012-.485-.015-.745-.015s-.68.097-1.035.485c-.357.388-1.359 1.326-1.359 3.235s1.391 3.754 1.585 4.013c.194.259 2.739 4.183 6.634 5.864.927.4 1.649.639 2.213.818.932.295 1.78.254 2.451.154.748-.111 2.296-.938 2.62-1.844.323-.906.323-1.683.226-1.844z" />
-                  </svg>
-                  Submit Request
-                </button>
-              </form>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                  {/* Row 1: Name and Company */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <label
+                        htmlFor="fullName"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                      >
+                        Full Name <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="fullName"
+                        type="text"
+                        name="fullName"
+                        value={formData.fullName}
+                        onChange={handleChange}
+                        placeholder="Dr. Samuel Adewale"
+                        className={`w-full px-4 py-3 rounded-xl border text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all ${
+                          errors.fullName ? "border-red-500 bg-red-50/30" : "border-slate-200 focus:border-primary"
+                        }`}
+                        aria-invalid={!!errors.fullName}
+                        aria-describedby={errors.fullName ? "fullName-error" : undefined}
+                      />
+                      {errors.fullName && (
+                        <p id="fullName-error" className="text-xs text-red-600 mt-1.5">
+                          {errors.fullName}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="company"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                      >
+                        Company / Organization <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="company"
+                        type="text"
+                        name="company"
+                        value={formData.company}
+                        onChange={handleChange}
+                        placeholder="PharmaCorp International"
+                        className={`w-full px-4 py-3 rounded-xl border text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all ${
+                          errors.company ? "border-red-500 bg-red-50/30" : "border-slate-200 focus:border-primary"
+                        }`}
+                        aria-invalid={!!errors.company}
+                        aria-describedby={errors.company ? "company-error" : undefined}
+                      />
+                      {errors.company && (
+                        <p id="company-error" className="text-xs text-red-600 mt-1.5">
+                          {errors.company}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Row 2: Email and Phone */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <label
+                        htmlFor="email"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                      >
+                        Email Address <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="samuel@pharmacorp.com"
+                        className={`w-full px-4 py-3 rounded-xl border text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all ${
+                          errors.email ? "border-red-500 bg-red-50/30" : "border-slate-200 focus:border-primary"
+                        }`}
+                        aria-invalid={!!errors.email}
+                        aria-describedby={errors.email ? "email-error" : undefined}
+                      />
+                      {errors.email && (
+                        <p id="email-error" className="text-xs text-red-600 mt-1.5">
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="phone"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                      >
+                        Phone Number
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="+234 ... or international"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 3: Country and Interest Dropdown */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <label
+                        htmlFor="country"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                      >
+                        Country <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="country"
+                        type="text"
+                        name="country"
+                        value={formData.country}
+                        onChange={handleChange}
+                        placeholder="e.g. Nigeria, India, UK, USA"
+                        className={`w-full px-4 py-3 rounded-xl border text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all ${
+                          errors.country ? "border-red-500 bg-red-50/30" : "border-slate-200 focus:border-primary"
+                        }`}
+                        aria-invalid={!!errors.country}
+                        aria-describedby={errors.country ? "country-error" : undefined}
+                      />
+                      {errors.country && (
+                        <p id="country-error" className="text-xs text-red-600 mt-1.5">
+                          {errors.country}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="interest"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                      >
+                        What are you interested in? <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        id="interest"
+                        name="interest"
+                        value={formData.interest}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                      >
+                        {interestOptions.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Row 4: Message */}
+                  <div>
+                    <label
+                      htmlFor="message"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                    >
+                      Message <span className="text-red-500">*</span>
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={4}
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Please specify your product portfolio, target goals, or supply needs..."
+                      className={`w-full px-4 py-3 rounded-xl border text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all ${
+                        errors.message ? "border-red-500 bg-red-50/30" : "border-slate-200 focus:border-primary"
+                      }`}
+                      aria-invalid={!!errors.message}
+                      aria-describedby={errors.message ? "message-error" : undefined}
+                    />
+                    {errors.message && (
+                      <p id="message-error" className="text-xs text-red-600 mt-1.5">
+                        {errors.message}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Delivery preference */}
+                  <div className="pt-2">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                      Preferred Transmission Route
+                    </span>
+                    <div className="flex flex-wrap gap-4 text-sm text-slate-700">
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="deliveryMethod"
+                          value="whatsapp"
+                          checked={formData.deliveryMethod === "whatsapp"}
+                          onChange={() => setFormData((prev) => ({ ...prev, deliveryMethod: "whatsapp" }))}
+                          className="accent-primary"
+                        />
+                        <span>WhatsApp Direct (+234 703 029 1664)</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="deliveryMethod"
+                          value="email"
+                          checked={formData.deliveryMethod === "email"}
+                          onChange={() => setFormData((prev) => ({ ...prev, deliveryMethod: "email" }))}
+                          className="accent-primary"
+                        />
+                        <span>Email Client (mailto: danchysglobal@gmail.com)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Submit CTA */}
+                  <div className="pt-3">
+                    <button
+                      type="submit"
+                      className="w-full btn-primary py-3.5 text-base shadow-md"
+                    >
+                      Send Enquiry
+                    </button>
+                    <p className="text-center text-xs text-slate-400 mt-3">
+                      Client-side formatted dispatch. No spam, NDA respected upon request.
+                    </p>
+                  </div>
+                </form>
+              )}
             </div>
           </div>
         </div>

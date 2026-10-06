@@ -5,20 +5,22 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Danchys Global | #1 Medical & Pharmaceutical Supply Company in Nigeria",
-  description: "Danchys Global is a leading medical sourcing and pharmaceutical supply company in Lagos, Nigeria. We specialize in hard-to-find medications, medical consumables, and global sourcing from India, Turkey, and China.",
+  title: "Danchys Global | Healthcare Market Entry & Partnerships in Africa",
+  description:
+    "Danchys Global helps international healthcare and pharmaceutical companies enter, navigate, and grow across African markets through market intelligence, partnerships, distribution, and strategic support.",
   keywords: [
-    "medical supply Nigeria", 
-    "pharmaceutical company Lagos", 
-    "global medical sourcing", 
-    "hard-to-find medications Nigeria", 
-    "hospital consumables supply", 
+    "healthcare market entry Nigeria",
+    "pharmaceutical market access Africa",
+    "medical distribution Lagos",
+    "pharmaceutical supply Nigeria",
     "Danchys Global",
-    "medical procurement Africa",
-    "specialty drugs Nigeria"
+    "Nigeria healthcare partnerships",
+    "medical sourcing Africa",
+    "Idumota pharmaceutical market access"
   ],
   authors: [{ name: "Danchys Global" }],
   metadataBase: new URL("https://danchysglobal.com"),
@@ -26,8 +28,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Danchys Global | Delivering Health, Connecting Supply Chains",
-    description: "Reliable medical sourcing and pharmaceutical supply for hospitals and pharmacies across Africa.",
+    title: "Danchys Global | Healthcare Market Entry & Partnerships in Africa",
+    description:
+      "Danchys Global helps international healthcare and pharmaceutical companies enter, navigate, and grow across African markets through market intelligence, partnerships, distribution, and strategic support.",
     url: "https://danchysglobal.com",
     siteName: "Danchys Global",
     images: [
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
         url: "/medical_supply_hero_1776813833638.png",
         width: 1200,
         height: 630,
-        alt: "Danchys Global Medical Supply",
+        alt: "Danchys Global Healthcare Market Entry & Pharmaceutical Distribution",
       },
     ],
     locale: "en_US",
@@ -43,8 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Danchys Global | Medical Supply & Sourcing",
-    description: "Your trusted partner in medical supply and global sourcing.",
+    title: "Danchys Global | Healthcare Market Entry & Partnerships in Africa",
+    description:
+      "Helping international healthcare and pharmaceutical companies navigate market entry, partnerships, distribution, and growth in Africa.",
     images: ["/medical_supply_hero_1776813833638.png"],
   },
   robots: {
@@ -53,9 +57,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
@@ -73,11 +77,11 @@ export default function RootLayout({
     "@id": "https://danchysglobal.com",
     "url": "https://danchysglobal.com",
     "telephone": "+2347030291664",
+    "email": "danchysglobal@gmail.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Lagos",
       "addressLocality": "Lagos",
-      "addressRegion": "Lagos",
+      "addressRegion": "Lagos State",
       "addressCountry": "NG"
     },
     "geo": {
@@ -101,7 +105,8 @@ export default function RootLayout({
       "https://facebook.com/danchysglobal",
       "https://instagram.com/danchysglobal"
     ],
-    "description": "Fast-growing medical sourcing and supply company committed to providing healthcare institutions with reliable access to high-quality pharmaceutical products."
+    "description":
+      "Lagos-based pharmaceutical and medical supply company facilitating market entry, strategic partnerships, distribution, and supply-chain operations across Nigeria and Africa."
   };
 
   return (
@@ -112,7 +117,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans">
+      <body className="font-sans antialiased text-slate-800 bg-white">
         {children}
       </body>
     </html>

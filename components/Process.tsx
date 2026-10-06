@@ -1,107 +1,138 @@
 export default function Process() {
   const steps = [
     {
-      title: "Client Request",
-      description: "Send us your specific request or a comprehensive drug list via our form or WhatsApp.",
+      num: "01",
+      title: "Understand",
+      description: "We understand your product, objectives, and target market.",
+      detail: "Evaluating clinical category, regulatory status, commercial viability, and optimal target channels.",
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       )
     },
     {
-      title: "Global Sourcing",
-      description: "We leverage our international network in India, Turkey, and China to find the best quality and price.",
+      num: "02",
+      title: "Strategize",
+      description: "We develop a practical market-entry or growth strategy.",
+      detail: "Defining channel architecture, pricing models, compliance timelines, and distribution pathways.",
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
       )
     },
     {
-      title: "Agreement & Payment",
-      description: "Transparency is key. We provide a detailed quotation followed by an agreement and initial part payment.",
+      num: "03",
+      title: "Connect",
+      description: "We identify and facilitate relevant local partnerships and opportunities.",
+      detail: "Engaging hospital buyers, pharmacy distributors, and regulatory stakeholders on your behalf.",
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
         </svg>
       )
     },
     {
-      title: "Fast Procurement",
-      description: "Our logistics team ensures swift procurement and safe delivery to your hospital or pharmacy door.",
+      num: "04",
+      title: "Execute",
+      description: "We support implementation and help move opportunities forward.",
+      detail: "Overseeing logistics, inventory fulfillment, transparent reporting, and continuous relationship stewardship.",
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      )
-    },
-    {
-      title: "Growth Partnership",
-      description: "We don't just supply; we partner. Enjoy consistent stock availability and priority sourcing for hard-to-find drugs.",
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
         </svg>
       )
     }
   ];
 
   return (
-    <section id="process" className="section-padding overflow-hidden bg-slate-900 text-white">
+    <section id="process" className="section-padding bg-slate-50 border-b border-slate-200/60">
       <div className="container mx-auto">
-        <div className="flex flex-col lg:flex-row items-end justify-between mb-20 gap-8">
-          <div className="max-w-2xl">
-            <h2 className="text-primary font-bold tracking-widest text-sm uppercase mb-4">The Workflow</h2>
-            <h3 className="text-4xl md:text-5xl font-bold leading-tight">
-              A <span className="text-primary italic">Seamless</span> Journey from Request to Delivery
-            </h3>
-          </div>
-          <p className="text-slate-400 text-lg max-w-sm">
-            We've refined our procurement process to be as fast, transparent, and reliable as possible.
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <p className="text-primary font-bold tracking-widest text-xs uppercase mb-3">
+            Engagement Model
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
+            Our 4-Step Process
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            A structured, transparent pathway designed to de-risk market expansion and build long-term operational success.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-          {steps.map((step, index) => (
-            <div
-              key={index}
-              className="relative group p-8 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 hover:border-primary/50 transition-all duration-500 flex flex-col h-full"
-            >
-              <div className="text-6xl font-black text-white/5 absolute top-4 right-6 group-hover:text-primary/10 transition-colors">
-                0{index + 1}
+        {/* Desktop Horizontal Timeline */}
+        <div className="hidden lg:block relative">
+          {/* Connecting line */}
+          <div className="absolute top-1/4 left-16 right-16 h-0.5 bg-slate-200 -translate-y-1/2 z-0" />
+
+          <div className="grid grid-cols-4 gap-8 relative z-10">
+            {steps.map((step) => (
+              <div
+                key={step.num}
+                className="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shadow-primary/30">
+                      {step.icon}
+                    </div>
+                    <span className="text-sm font-black text-slate-400">
+                      {step.num}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">
+                    {step.title}
+                  </h3>
+
+                  <p className="text-slate-700 text-sm font-medium leading-snug mb-3">
+                    {step.description}
+                  </p>
+                </div>
+
+                <p className="text-xs text-slate-500 pt-3 border-t border-slate-100">
+                  {step.detail}
+                </p>
               </div>
-
-              <div className="w-14 h-14 bg-primary/20 text-primary rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                {step.icon}
-              </div>
-
-              <h4 className="text-xl font-bold mb-4 group-hover:text-primary transition-colors">
-                {step.title}
-              </h4>
-
-              <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                {step.description}
-              </p>
-
-              <div className="mt-auto pt-4 border-t border-white/5">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 group-hover:text-primary transition-colors">
-                  Phase 0{index + 1}
-                </span>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
-        {/* Visual Connector for Desktop */}
-        <div className="hidden lg:flex justify-around mt-12 px-10">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex-1 flex items-center justify-center">
-              <div className="w-full h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
-              <div className="w-2 h-2 rounded-full bg-primary/40 mx-2" />
-              <div className="w-full h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
-            </div>
-          ))}
+        {/* Mobile / Tablet Vertical Timeline */}
+        <div className="lg:hidden relative pl-6 sm:pl-8">
+          {/* Vertical connecting line */}
+          <div className="absolute left-3 sm:left-4 top-4 bottom-8 w-0.5 bg-slate-200" />
+
+          <div className="space-y-6">
+            {steps.map((step) => (
+              <div key={step.num} className="relative">
+                {/* Timeline node */}
+                <div className="absolute -left-6 sm:-left-8 top-5 w-6 h-6 rounded-full bg-primary border-4 border-slate-100 flex items-center justify-center -translate-x-1/2 z-10" />
+
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                      Step {step.num}
+                    </span>
+                    <div className="text-primary">{step.icon}</div>
+                  </div>
+
+                  <h3 className="text-lg font-bold text-slate-900 mb-1.5 tracking-tight">
+                    {step.title}
+                  </h3>
+
+                  <p className="text-slate-700 text-sm font-medium mb-2">
+                    {step.description}
+                  </p>
+
+                  <p className="text-xs text-slate-500 pt-2 border-t border-slate-100">
+                    {step.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
